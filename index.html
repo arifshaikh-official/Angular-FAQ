@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Angular FAQ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        .accordion-item {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            margin-bottom: 10px;
+            border-radius: 8px !important;
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            background-color: #1e1e1e;
+            color: #e0e0e0;
+            box-shadow: none !important;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: #2d2d2d;
+            color: #00fa9a;
+        }
+
+        .accordion-button::after {
+            filter: invert(1);
+        }
+
+        .accordion-body {
+            background-color: #1e1e1e;
+            color: #b0b0b0;
+            border-top: 1px solid #333;
+            line-height: 1.6;
+        }
+
+        code {
+            color: #D8E983;
+            background-color: #2d2d2d;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        strong {
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-4">
+                <div class="col-lg-8">
+                    <h2 class="display-5 fw-bold">
+                        <span style="color: #00fa9a;">Angular</span> - Frequently Asked Questions
+                    </h2>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-md-9">
+                    <div class="accordion" id="angularAccordion">
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    ➤ What is Angular?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    Angular is a high-level, open-source web framework developed by Google for building
+                                    modern, scalable <strong>Single-Page Applications (SPAs).</strong> Unlike AngularJS
+                                    (which was based
+                                    on JavaScript and MVC), Angular (versions 2 and above) is built entirely on
+                                    TypeScript and follows a component-based architecture. It provides a comprehensive
+                                    suite of tools for handling routing, forms, client-server communication, and more.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    ➤ What are the key features of Angular?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>Key features include:</p>
+                                    <ul>
+                                        <li><strong>Component-Based Architecture:</strong> UI is built as a tree of
+                                            modular, reusable components.</li>
+                                        <li><strong>Two-Way Data Binding:</strong> Synchronizes data between the model
+                                            and the view automatically.</li>
+                                        <li><strong>Dependency Injection:</strong> Efficiently manages how different
+                                            parts of the app interact.</li>
+                                        <li><strong>Directives:</strong> Extends HTML logic using attributes like
+                                            <code>*ngIf</code> and <code>*ngFor</code>.
+                                        </li>
+                                        <li><strong>Angular CLI:</strong> Powerful command-line interface for project
+                                            automation.</li>
+                                        <li><strong>Reactive Programming (RxJS):</strong> Built-in handling for
+                                            asynchronous data
+                                            streams.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    ➤ What are the advantages of using Angular?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li><strong>Modern Tooling:</strong> The CLI simplifies the entire development
+                                            lifecycle, from creation to deployment.</li>
+                                        <li><strong>Scalability:</strong>
+                                            Its modular structure (NgModules or Standalone Components) makes it ideal
+                                            for enterprise-level applications.</li>
+                                        <li><strong>Performance:</strong> Features like Ahead-of-Time (AOT) compilation
+                                            and Tree Shaking reduce bundle sizes and speed up rendering.</li>
+                                        <li><strong>Maintainability:</strong> Strong typing and clear separation of
+                                            concerns (Logic vs. View) make the code easier to manage.</li>
+                                        <li><strong>Cross-Platform:</strong> Can be used to build web, mobile (via
+                                            Ionic/Capacitor), and desktop apps.</li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    ➤ How to install Angular?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li><strong>Install AngularCLI:</strong><code>npm install -g @angular/cli</code>
+                                        </li>
+                                        <li><strong>Create a New Project:</strong> <code>ng new my-angular-app</code>
+                                        </li>
+                                        <li><strong>Run the Application:</strong> Navigate to the folder and start the
+                                            local server: <code>cd my-angular-app ng serve</code></li>
+                                        <code>http://localhost:4200/</code> </li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    ➤ What is the latest version of Angular?
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    As of late <strong>2025/early 2026</strong>, the latest stable version is
+                                    <strong>Angular 21</strong>. Recent versions have introduced major shifts, such as
+                                    making <strong>Standalone Components</strong> the default and introducing Signals
+                                    for more efficient change detection.
+                                    21. Recent versions have introduced major shifts, such as making <strong>Standalone
+                                        Components</strong> the default and introducing Signals for more efficient
+                                    change detection.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingSix">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                                    ➤ What is an Angular Component?
+                                </button>
+                            </h2>
+                            <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p> A Component is the fundamental building block of an Angular UI. It consists of:
+                                    </p>
+                                    <ul>
+
+                                        <li><strong>A TypeScript Class:</strong> Handles the logic and data</li>
+                                        <li><strong>An HTML Template:</strong>
+                                            Defines the layout and view.</li>
+                                        <li><strong>CSS Styles:</strong> Defines the look and feel (scoped specifically
+                                            to that component).</li>
+                                        <li><strong>Metadata:</strong> SDefined via the @Component decorator (contains
+                                            the selector, template URL, etc.).</li>
+
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingSeven">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+                                    ➤ What is Data Binding in Angular?
+                                </button>
+                            </h2>
+                            <div id="collapseSeven" class="accordion-collapse collapse" aria-labelledby="headingSeven"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p> Data binding is the process that establishes a connection between the
+                                        application UI
+                                        and the data. Angular supports :</p>
+                                    <ul>
+                                        <li><strong>Interpolation:</strong> <code>{{ value }}</code></li>
+                                        <li><strong>Property Binding:</strong> <code>[property]="value"</code></li>
+                                        <li><strong>Event Binding:</strong> <code>(click)="doSomething()"</code></li>
+                                        <li><strong>Two-Way Binding:</strong> <code>[(ngModel)]="value"</code></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingEight">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseEight" aria-expanded="false" aria-controls="collapseEight">
+                                    ➤ What are Angular Directives?
+                                </button>
+                            </h2>
+                            <div id="collapseEight" class="accordion-collapse collapse" aria-labelledby="headingEight"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>Directives are markers on a DOM element that tell Angular to attach a specific
+                                        behavior to it.</p>
+                                    <ul>
+                                        <li><strong>Structural Directives:</strong> Change the DOM layout by adding or
+                                            removing elements (prefixed with <code>*, e.g., *ngIf, *ngFor).</code></li>
+                                        <li><strong>Attribute Directives:</strong> Change the appearance or behavior of
+                                            an element (e.g., <code>ngClass, ngStyle).</code></li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingNine">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseNine" aria-expanded="false" aria-controls="collapseNine">
+                                    ➤ What is a Service in Angular?
+                                </button>
+                            </h2>
+                            <div id="collapseNine" class="accordion-collapse collapse" aria-labelledby="headingNine"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    A Service is a class designed to encapsulate non-UI logic, such as fetching data
+                                    from an API or sharing data between unrelated components. Services are typically
+                                    marked with the <code>@Injectable</code> decorator, allowing them to be "injected"
+                                    wherever needed.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTen">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTen" aria-expanded="false" aria-controls="collapseTen">
+                                    ➤ What is Dependency Injection (DI)?
+                                </button>
+                            </h2>
+                            <div id="collapseTen" class="accordion-collapse collapse" aria-labelledby="headingTen"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p> DI is a coding pattern where a class asks for dependencies from external sources
+                                        rather than creating them itself. In Angular, if a component needs a service to
+                                        get data, you simply "ask" for it in the constructor:</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/e33d4ddbe83b867b49ad180964e91853.js"></script>
+                                    Angular's Injector then provides the instance of that service automatically.
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingeleven">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseEleven" aria-expanded="false"
+                                    aria-controls="collapseEleven">
+                                    ➤ What is an Angular Pipe?
+                                </button>
+                            </h2>
+                            <div id="collapseEleven" class="accordion-collapse collapse" aria-labelledby="headingEleven"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>Pipes are simple functions used in templates to transform data before displaying
+                                        it. They use the pipe operator (|).</p>
+                                    <ul>
+                                        <li><strong>Example:</strong><code> {{ birthday | date:'shortDate' }}</code>transforms
+                                            a raw date object into a readable format.</li>
+                                        <li><strong>Common Built-in
+                                                Pipes:</strong><code> uppercase, lowercase, currency, json, and async.</code>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
