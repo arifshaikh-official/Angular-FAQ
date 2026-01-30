@@ -71,12 +71,12 @@
 
                         <div class="accordion-item">
                             <h2 class="accordion-header" id="headingOne">
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
                                     ➤ What is Angular?
                                 </button>
                             </h2>
-                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                            <div id="collapseOne" class="accordion-collapse collapse " aria-labelledby="headingOne"
                                 data-bs-parent="#angularAccordion">
                                 <div class="accordion-body">
                                     Angular is a high-level, open-source web framework developed by Google for building
@@ -309,25 +309,712 @@
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseEleven" aria-expanded="false"
                                     aria-controls="collapseEleven">
-                                    ➤ What is an Angular Pipe?
+                                    ➤ What are Angular Pipe?
                                 </button>
                             </h2>
                             <div id="collapseEleven" class="accordion-collapse collapse" aria-labelledby="headingEleven"
                                 data-bs-parent="#angularAccordion">
                                 <div class="accordion-body">
-                                    <p>Pipes are simple functions used in templates to transform data before displaying
-                                        it. They use the pipe operator (|).</p>
+                                    <p>Angular Pipes are simple functions used in template expressions to transform
+                                        input data into a desired output format. They do not change the underlying data
+                                        in the component class; they only modify how that data is displayed to the user
+                                        in the HTML.</p>
+                                    Types of Pipes -
+                                    <p><strong>Pipes are categorized into two main types based on their
+                                            behavior:</strong></p>
                                     <ul>
-                                        <li><strong>Example:</strong><code> {{ birthday | date:'shortDate' }}</code>transforms
-                                            a raw date object into a readable format.</li>
-                                        <li><strong>Common Built-in
-                                                Pipes:</strong><code> uppercase, lowercase, currency, json, and async.</code>
+                                        <li><strong>Built-in Pipes:</strong>Ready-to-use pipes provided by
+                                            the<code> @angular/common</code>package.</li>
+                                        <li><strong>Custom Pipes:
+                                            </strong>Developer-defined pipes created to handle specific application
+                                            logic or formatting requirements.
                                         </li>
 
+                                    </ul>
+
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-striped table-hover align-middle">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Pipe</th>
+                                                    <th scope="col">Purpose</th>
+                                                    <th scope="col">Example Syntax</th>
+                                                    <th scope="col">Output Example</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><code>DatePipe</code></td>
+                                                    <td>Formats date objects/strings</td>
+                                                    <td><code>{{ today | date:'short' }}</code></td>
+                                                    <td>1/30/26, 10:15 AM</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>UpperCasePipe</code></td>
+                                                    <td>Converts text to all caps</td>
+                                                    <td><code>{{ 'hello' | uppercase }}</code></td>
+                                                    <td>HELLO</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>CurrencyPipe</code></td>
+                                                    <td>Formats numbers as currency</td>
+                                                    <td><code>{{ 50 | currency:'USD' }}</code></td>
+                                                    <td>$50.00</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>DecimalPipe</code></td>
+                                                    <td>Formats numbers with decimals</td>
+                                                    <td><code>{{ 3.1415 | number:'1.1-2' }}</code></td>
+                                                    <td>3.14</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>JsonPipe</code></td>
+                                                    <td>Converts objects to JSON string</td>
+                                                    <td><code>{{ userObj | json }}</code></td>
+                                                    <td>{"id": 1, "name": "John"}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>AsyncPipe</code></td>
+                                                    <td>Subscribes to Observables/Promises</td>
+                                                    <td><code>{{ data$ | async }}</code></td>
+                                                    <td><em>Resolved Value</em></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>Key Characteristics :</p>
+                                    <ul>
+                                        <li><strong>Pipe Chaining:</strong>You can apply multiple pipes to a single
+                                            value.</li>
+                                        <strong>Example:</strong><code>{{ birthday | date | uppercase }}</code>
+                                        <li><strong>Parameterized Pipes:</strong>Pipes can accept arguments to customize
+                                            the transformation.</li>
+                                        <strong>Example:</strong><code>{{ price | currency:'EUR':'symbol':'1.2-2' }}</code>
+                                    </ul>
+
+                                    Custom Pipe Example :
+                                    <p>To create a custom pipe, you use the @Pipe decorator and implement the
+                                        PipeTransform interface:</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/27990bae1c6aa577eebc673d8914554e.js"></script>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwelve">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwelve" aria-expanded="false"
+                                    aria-controls="collapseTwelve">
+                                    ➤ What are Standalone Components and why are they now the default?
+                                </button>
+                            </h2>
+                            <div id="collapseTwelve" class="accordion-collapse collapse" aria-labelledby="headingTwelve"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    Standalone Components are a type of component introduced to simplify Angular
+                                    development by removing the requirement to declare them in an NgModule. Instead of
+                                    being part of a larger module container, a standalone component manages its own
+                                    dependencies directly via its metadata.
+                                    <p>Key Characteristics :</p>
+                                    <ul>
+                                        <li><strong>Self-Contained:</strong> Dependencies (like other components,
+                                            directives, or pipes) are imported directly into the component's
+                                            <code>@Component</code> decorator using the imports array.
+                                        </li>
+                                        <li><strong>Flag Requirement:</strong> They are defined by setting
+                                            <code>standalone: true</code> in the component decorator (though in Angular
+                                            19+, this is the default).
+                                        </li>
+                                        <li><strong>Direct Usage:</strong> They can be imported directly into other
+                                            standalone components or into existing NgModules for backward compatibility.
+                                        </li>
+                                    </ul>
+                                    <p>Angular shifted to standalone components as the default to address long-standing
+                                        complexity and performance issues.</p>
+
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col" style="width: 25%;">Reason</th>
+                                                    <th scope="col">Impact</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Reduced Complexity</th>
+                                                    <td>Eliminates "NgModule mental overhead." Developers no longer need
+                                                        to navigate between a component and its module file to manage
+                                                        dependencies.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Improved Tree Shaking</th>
+                                                    <td>Because dependencies are explicitly linked, build tools can more
+                                                        easily identify and remove unused code, leading to smaller
+                                                        bundle sizes.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Easier Learning Curve</th>
+                                                    <td>New developers can focus on a component-based model (similar to
+                                                        React or Vue) without learning the intricacies of Angular's
+                                                        module system immediately.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Better Performance</th>
+                                                    <td>Simplifies the compilation process and enables faster
+                                                        development cycles through more efficient hot-module
+                                                        replacement.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Enhanced Interoperability</th>
+                                                    <td>Makes it easier to create and share small, reusable libraries or
+                                                        UI kits that don't require complex module setup.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThirteen">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThirteen" aria-expanded="false"
+                                    aria-controls="collapseThirteen">
+                                    ➤ How do you bootstrap an Angular application without an AppModule?
+                                </button>
+                            </h2>
+                            <div id="collapseThirteen" class="accordion-collapse collapse"
+                                aria-labelledby="headingThirteen" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+
+                                    <p>To bootstrap an Angular application without an <strong>AppModule</strong> , you
+                                        use the <strong>bootstrapApplication</strong> function. This function is the
+                                        entry point for standalone-based applications, typically located in the main.ts
+                                        file. It replaces the older
+                                        <strong>platformBrowserDynamic().bootstrapModule(AppModule)</strong> method.
+                                    </p>
+                                    <p>The Bootstrapping Process :</p>
+                                    <ul>
+                                        <li><strong>Identify the Root Component: </strong> You must have a standalone
+                                            component (usually AppComponent) to serve as the root of the UI tree.</li>
+                                        <li><strong>Use bootstrapApplication: </strong> This function takes two
+                                            arguments: the root component class and an optional configuration object for
+                                            providers.</li>
+                                        <li><strong>Configure Providers:</strong> Since there is no AppModule to host
+                                            global services, you provide them in the configuration object using the
+                                            providers array.</li>
+                                    </ul>
+                                    <p>Implementation Example</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/af23d79f08b8e170ee6c70feb96299f2.js"></script>
+                                    <p><strong> Comparison : </strong>Module-based vs. Standalone Bootstrapping </p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped align-middle">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Feature</th>
+                                                    <th scope="col">NgModule Bootstrapping</th>
+                                                    <th scope="col">Standalone Bootstrapping</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Entry Function</th>
+                                                    <td><code>bootstrapModule(AppModule)</code></td>
+                                                    <td><code>bootstrapApplication(RootComponent)</code></td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Location</th>
+                                                    <td><code>main.ts</code></td>
+                                                    <td><code>main.ts</code></td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Dependency Injection</th>
+                                                    <td>Defined in <code>AppModule</code> providers</td>
+                                                    <td>Defined in <code>bootstrapApplication</code> providers array
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Routing Setup</th>
+                                                    <td><code>RouterModule.forRoot(routes)</code></td>
+                                                    <td><code>provideRouter(routes)</code></td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">HTTP Setup</th>
+                                                    <td><code>HttpClientModule</code></td>
+                                                    <td><code>provideHttpClient()</code></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingSignals">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSignals" aria-expanded="false"
+                                    aria-controls="collapseSignals">
+                                    ➤ What are Angular Signals and how do they improve reactivity?
+                                </button>
+                            </h2>
+                            <div id="collapseSignals" class="accordion-collapse collapse"
+                                aria-labelledby="headingSignals" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>Angular Signals</strong> (introduced in Angular 16) are reactive
+                                        primitives that allow the framework to track state changes with granular
+                                        precision. A signal is a wrapper around a value that notifies consumers whenever
+                                        that value changes.</p>
+
+                                    <h5>Core Concepts:</h5>
+                                    <ul>
+                                        <li><strong>Settable Signals (<code>signal</code>):</strong> Variables that hold
+                                            a value and can be updated directly.</li>
+                                        <li><strong>Computed Signals (<code>computed</code>):</strong> Read-only derived
+                                            values that re-calculate only when their dependencies change (memoized).
+                                        </li>
+                                        <li><strong>Effects (<code>effect</code>):</strong> Operations that run side
+                                            effects whenever the dependent signals change.</li>
+                                    </ul>
+
+                                    <p><strong>How They Improve Reactivity:</strong></p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped align-middle">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Feature</th>
+                                                    <th scope="col">Zone.js (Traditional)</th>
+                                                    <th scope="col">Angular Signals</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Granularity</th>
+                                                    <td>Checks the entire component tree (or branch) to find what
+                                                        changed.</td>
+                                                    <td>Knows exactly which specific piece of data changed and which
+                                                        part of the UI needs updating.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Performance</th>
+                                                    <td>Can trigger unnecessary checks across the app, leading to
+                                                        "over-rendering."</td>
+                                                    <td>Only triggers updates for the specific components or elements
+                                                        consuming the signal.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Dependency Tracking</th>
+                                                    <td>Dependencies are implicit and often manual.</td>
+                                                    <td>Automatically tracks which signals are used within a computed or
+                                                        effect without manual subscription management.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Glitch-Free Execution</th>
+                                                    <td>Can suffer from "intermediate states" where derived values are
+                                                        temporarily out of sync.</td>
+                                                    <td>Ensures "glitch-free" reactivity; derived values are always
+                                                        consistent before the UI renders.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">OnPush Simplification</th>
+                                                    <td>Requires <code>ChangeDetectorRef</code> to manually mark
+                                                        components as "dirty."</td>
+                                                    <td>Signals naturally integrate with change detection, making
+                                                        "Fine-Grained" updates possible without manual intervention.
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <p>Code Example :</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/ccbc1aa53a963114d82e80dfef7eda1e.js"></script>
+
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingfifteen">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFifteen" aria-expanded="false"
+                                    aria-controls="collapseFifteen">
+                                    ➤ What is the difference between signal, computed, and effect?
+                                </button>
+                            </h2>
+                            <div id="collapseFifteen" class="accordion-collapse collapse"
+                                aria-labelledby="headingfifteen" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p> In Angular's reactive system, signal, computed, and effect are the three core
+                                        primitives used to manage state and its side effects. They work together to
+                                        create a reactive graph that automatically tracks dependencies.</p>
+                                    <p>Core Differences</p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Feature</th>
+                                                    <th scope="col">Signal ( <code>signal</code> )</th>
+                                                    <th scope="col">Computed ( <code>computed</code> )</th>
+                                                    <th scope="col">Effect ( <code>effect</code> )</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Primary Purpose</th>
+                                                    <td>To store a base reactive value (State).</td>
+                                                    <td>To derive a new value from other signals.</td>
+                                                    <td>To perform side effects when signals change.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Writeability</th>
+                                                    <td><strong>Writable:</strong> Can be updated using
+                                                        <code>.set()</code> or <code>.update()</code>.
+                                                    </td>
+                                                    <td><strong>Read-Only:</strong> Values are calculated based on
+                                                        dependencies.</td>
+                                                    <td><strong>N/A:</strong> It does not return a value; it only
+                                                        reacts.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Execution</th>
+                                                    <td>Immediate when updated.</td>
+                                                    <td><strong>Lazy:</strong> Only re-calculates when read and a
+                                                        dependency has changed.</td>
+                                                    <td><strong>Asynchronous:</strong> Runs during the change detection
+                                                        cycle.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Caching</th>
+                                                    <td>Stores current value.</td>
+                                                    <td><strong>Memoized:</strong> Caches the result until dependencies
+                                                        change.</td>
+                                                    <td>N/A</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Example Use Case</th>
+                                                    <td>User input, toggle states, API data.</td>
+                                                    <td>Filtering a list, calculating a total price.</td>
+                                                    <td>Logging, syncing to LocalStorage, calling a non-Angular API.
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <h5>Core Concepts:</h5>
+                                    <ul>
+                                        <li>
+                                            <strong>Signal (<code>signal</code>):</strong> The source of truth. You
+                                            initialize it with a default value. It provides a getter function to read
+                                            the value and methods to change it.
+                                            <br><small><em>Syntax:</em> <code>const count = signal(0);</code></small>
+                                            <br><small><em>Update:</em> <code>count.set(5);</code> or
+                                                <code>count.update(n => n + 1);</code></small>
+                                        </li>
+                                        <li>
+                                            <strong>Computed (<code>computed</code>):</strong> A signal that derives its
+                                            value from other signals. It is highly efficient because it is
+                                            memoized—calculations only happen once per change.
+                                            <br><small><em>Syntax:</em>
+                                                <code>const double = computed(() => count() * 2);</code></small>
+                                        </li>
+                                        <li>
+                                            <strong>Effect (<code>effect</code>):</strong> A function that runs whenever
+                                            the signals it calls change. Used for "side effects" like manual DOM changes
+                                            or analytics.
+                                            <br><small><em>Syntax:</em>
+                                                <code>effect(() => console.log('Current count is:', count()));</code></small>
+                                        </li>
+                                    </ul>
+
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingsixteen">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSixteen" aria-expanded="false"
+                                    aria-controls="collapseSixteen">
+                                    ➤ What is the new Built-in Control Flow (@if, @for, @switch)?
+                                </button>
+                            </h2>
+                            <div id="collapseSixteen" class="accordion-collapse collapse"
+                                aria-labelledby="headingsixteen" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>Built-in Control Flow</strong> is a new, optimized syntax introduced in
+                                        Angular 17 for handling conditional rendering and loops directly in the
+                                        template. It replaces the older directive-based syntax (<code>*ngIf</code>,
+                                        <code>*ngFor</code>, and <code>*ngSwitch</code>) with a more modern, block-based
+                                        syntax that starts with the <code>@</code> symbol.
+                                    </p>
+
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Feature</th>
+                                                    <th scope="col">Old Syntax (Directives)</th>
+                                                    <th scope="col">New Syntax (Built-in)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Type</th>
+                                                    <td>Structural Directives (<code>*ngIf</code>)</td>
+                                                    <td>Block-based Control Flow (<code>@if</code>)</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Import Required</th>
+                                                    <td>Yes (<code>CommonModule</code> or <code>NgIf</code>)</td>
+                                                    <td><strong>No</strong> (Available automatically)</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Performance</th>
+                                                    <td>Higher overhead (directive-based)</td>
+                                                    <td>Faster (integrated into the compiler)</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Empty States</th>
+                                                    <td>Manual logic or extra templates</td>
+                                                    <td>Built-in <code>@empty</code> block</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <h5><strong>1. Conditional Logic (@if)</strong></h5>
+                                    <p>The @if block is simpler and supports @else if and @else natively without the
+                                        need for ng-template references.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/04ec0e79eaa1854990687cbd9c9ff8a2.js"></script>
+                                    <h5><strong>2. Loops (@for)</strong></h5>
+                                    <p>The @for block is significantly faster and requires a track expression. This
+                                        makes the loop more performant by helping Angular identify exactly which items
+                                        changed without requiring a trackBy function.</p>
+                                    The @empty block: A major improvement that displays content automatically if the
+                                    list is empty.
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/94dcd45cf6426f5773bf27c0fc10d188.js"></script>
+                                    <h5><strong>3. Switch Cases (@switch)</strong></h5>
+                                    <p>The @switch block mirrors standard JavaScript switch statements, providing a more
+                                        intuitive way to handle multiple conditions.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/07636446d9d0468e0b892c54a8ef4d85.js"></script>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <!-- Qusestion. 17 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingSeventeen">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSeventeen" aria-expanded="false" aria-controls="collapseSeventeen">
+                                    ➤ How does the new @for syntax improve performance over *ngFor?
+                                </button>
+                            </h2>
+                            <div id="collapseSeventeen" class="accordion-collapse collapse " aria-labelledby="headingSeventeen"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p> The new @for syntax provides a significant performance boost over the legacy
+                                        *ngFor directive primarily through compiler integration and mandatory tracking.
+                                        Unlike structural directives, which are part of a library, the new control flow
+                                        is built directly into the Angular template engine.</p>
+                                    <h5>Key Performance Improvements :</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark  table-hover table-striped ">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Feature</th>
+                                                    <th scope="col">*ngFor (Legacy)</th>
+                                                    <th scope="col">@for (Built-in)</th>
+                                                    <th scope="col">Performance Impact</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Tracking</th>
+                                                    <td><code>trackBy</code> is optional.</td>
+                                                    <td><code>track</code> expression is <strong>mandatory</strong>.
+                                                    </td>
+                                                    <td>Prevents expensive full-list re-renders caused by developers
+                                                        forgetting to use <code>trackBy</code>.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Algorithm</th>
+                                                    <td>Uses a slower, more complex diffing algorithm in the directive.
+                                                    </td>
+                                                    <td>Uses a highly optimized, specialized diffing algorithm in the
+                                                        framework core.</td>
+                                                    <td>Up to <strong>90% faster</strong> execution time for list
+                                                        diffing and DOM updates.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Memory</th>
+                                                    <td>Higher overhead due to directive instantiation and
+                                                        <code>CommonModule</code>.
+                                                    </td>
+                                                    <td>Zero-cost abstraction; no extra class or directive instances
+                                                        created.</td>
+                                                    <td>Lower memory footprint per loop iteration.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Boilerplate</th>
+                                                    <td>Requires a separate function in the <code>.ts</code> file for
+                                                        <code>trackBy</code>.
+                                                    </td>
+                                                    <td>Inlined tracking logic (e.g., <code>track item.id</code>)
+                                                        directly in the HTML.</td>
+                                                    <td>Reduces context switching and improves compilation speed.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <h5>Mandatory Tracking</h5>
+                                    <p>In *ngFor, if you omit trackBy, Angular defaults to checking object identity. If
+                                        the data is refreshed from an API, Angular sees new object references and
+                                        destroys/re-creates every DOM element in the list.</p>
+                                    <p>In @for, you must provide a track property. This ensures that Angular can
+                                        identify which items moved, changed, or were deleted without re-rendering the
+                                        entire list.</p>
+                                    <h5>Example Comparison:</h5>
+                                    <ul>
+                                        <li><strong>Old:
+                                            </strong><code>*ngFor="let item of items; trackBy: trackById" </code>(requires
+                                            a trackById method in the TypeScript class).</li>
+                                        <li><strong>New:
+                                            </strong><code>@for (item of items; track item.id) { ... }</code> (fully
+                                            contained in the template).</li>
+                                    </ul>
+                                    <h5>Direct Compiler Integration</h5>
+                                    <p>Because @for is a built-in language feature rather than a directive:</p>
+                                    <ul>
+                                        <li>The Angular compiler transforms it into optimized JavaScript instructions at
+                                            build time.</li>
+                                        <li>It avoids the "directive overhead"—the extra layers of logic required to
+                                            manage a directive's lifecycle.</li>
+                                        <li>It improves Type Checking speed and accuracy, as the compiler has a more
+                                            direct understanding of the loop's structure.</li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
+
+
+                        <!-- Qusestion. 18 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingeighteen">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseEighteen" aria-expanded="false"
+                                    aria-controls="collapseEighteen">
+                                    ➤ What is Zoneless Change Detection and how do you enable it?
+                                </button>
+                            </h2>
+                            <div id="collapseEighteen" class="accordion-collapse collapse "
+                                aria-labelledby="headingeighteen" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>Zoneless Change Detection is a performance-oriented mode in Angular that allows
+                                        the
+                                        framework to function without Zone.js. Traditionally, Zone.js automatically
+                                        detects
+                                        "asynchronous events" (like clicks, timers, or HTTP requests) and tells Angular
+                                        to
+                                        check the entire component tree for changes. In Zoneless mode, Angular relies on
+                                        explicit signals (like Signals) or manual notifications to know exactly when and
+                                        where to update the UI.</p>
+                                    <h5>Why Go Zoneless?</h5>
+                                    <p>
+                                    <h6>Removing Zone.js provides several architectural and performance benefits :</h6>
+                                    </p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped ">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col" style="width: 25%;">Benefit</th>
+                                                    <th scope="col">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Faster Startup</th>
+                                                    <td><code>Zone.js</code> adds roughly 13KB (gzipped) to the initial
+                                                        bundle. Removing it reduces payload size and speeds up
+                                                        initialization.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Better Performance</th>
+                                                    <td>Prevents "Over-checking." In Zoned apps, any event (even if it
+                                                        doesn't change data) triggers change detection. Zoneless only
+                                                        runs when necessary.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Easier Debugging</th>
+                                                    <td>Eliminates long, confusing "Zone-aware" stack traces that make
+                                                        identifying the source of an error difficult.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Micro-Frontend Friendly</th>
+                                                    <td>Makes it easier to embed Angular into other environments without
+                                                        worrying about multiple <code>Zone.js</code> instances clashing.
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <h5>How to Enable Zoneless</h5>
+                                    <p>To enable Zoneless mode (available in Angular 18+), you must modify your
+                                        application bootstrapping configuration in main.ts.</p>
+                                    <ol>
+                                        <li><strong>Add
+                                                <code>provideExperimentalZonelessChangeDetection:</code></strong>
+                                            Include this in your application providers.</li>
+                                        <li><strong>Remove zone.js Imports:</strong> Remove
+                                            <code>import 'zone.js'; </code>from your polyfills.ts or main.ts.
+                                        </li>
+                                        <li><strong>Update angular.json:</strong> Ensure zone.js is removed from the
+                                            polyfills array in your build configuration to prevent it from being
+                                            bundled.</li>
+                                    </ol>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/5ef79353a41055210c0f2d56e4719ca9.js"></script>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Qusestion. 19 -->
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    ➤  What is LinkedSignal and when should you use it?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>linkedSignal (introduced as an experimental primitive in Angular 19) is a specialized signal designed to handle writable state that depends on another signal. It creates a "writable derived state" that automatically resets or updates its value whenever its source signal changes.</p>
+                                    <h5>The Problem It Solves</h5>
+                                    <p>Before linkedSignal, developers often had to use effect or complex manual logic to reset a signal when a dependency changed (e.g., resetting a "selected item" when the "list of items" changed). Using effect for state synchronization is generally discouraged as it can lead to multiple change detection cycles and "expression changed after checked" errors.</p>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
