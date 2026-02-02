@@ -2094,7 +2094,896 @@
                             </div>
                         </div>
 
+                        <!-- Question. 31 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThirtyOne">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThirtyOne" aria-expanded="false"
+                                    aria-controls="collapseThirtyOne">
+                                    31. What are Route Guards (e.g., CanActivate, CanDeactivate)?
+                                </button>
+                            </h2>
+                            <div id="collapseThirtyOne" class="accordion-collapse collapse"
+                                aria-labelledby="headingThirtyOne" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>
+                                        Route Guards are interfaces or functions that Angular's Router uses to determine
+                                        if a navigation request should be granted or denied. They act as "security
+                                        checkpoints" between routes, allowing you to protect sensitive data or prevent
+                                        users from leaving a page with unsaved changes.
+                                    </p>
+                                    <p class="h5">Types of Route Guards</p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Guard Type</th>
+                                                    <th scope="col">Purpose</th>
+                                                    <th scope="col">Common Use Case</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><code>CanActivate</code></td>
+                                                    <td>Decides if a route can be activated.</td>
+                                                    <td>Checking if a user is logged in before showing a dashboard.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>CanActivateChild</code></td>
+                                                    <td>Decides if children of a route can be activated.</td>
+                                                    <td>Protecting all sub-pages of an admin panel.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>CanDeactivate</code></td>
+                                                    <td>Decides if the user can leave the current route.</td>
+                                                    <td>Warning a user if they have unsaved form data.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>CanMatch</code></td>
+                                                    <td>Decides if a route matches and can be downloaded.</td>
+                                                    <td>Preventing code for a route from even loading if the user lacks
+                                                        permissions.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>Resolve</code></td>
+                                                    <td>Fetches data <strong>before</strong> the route is activated.
+                                                    </td>
+                                                    <td>Pre-loading API data so the page doesn't appear empty.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p class="h5">Functional Guards (Modern Approach)</p>
+                                    <p>Previously, guards were class-based (using <code>@Injectable</code>). In modern
+                                        Angular (v15+), Functional Guards are the standard. They are simpler, more
+                                        readable, and leverage the <code>inject()</code> function.</p>
+                                    <p class="h5">Implementation Example: Auth Guard</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/c0d400a5121a8f85f8e2deb25aa33f45.js"></script>
+                                    <p class="h5">How Guards Improve the App</p>
+                                    <ul>
+                                        <li><strong>Security:</strong> Centralizes logic to ensure users only see
+                                            content they are authorized to view.</li>
+                                        <li><strong>User Experience:</strong> Prevents "empty screens" by using
+                                            <code>Resolve</code> to fetch data before navigation completes.
+                                        </li>
+                                        <li><strong>Data Integrity:</strong> Uses <code>CanDeactivate</code> to ensure
+                                            users don't accidentally lose progress in complex forms.</li>
+                                        <li><strong>Performance:</strong> <code> CanMatch</code> can be used to prevent
+                                            the browser from downloading lazy-loaded bundles that the user isn't allowed
+                                            to access anyway.
+                                    </ul>
+                                    <p class="h5">Applying a Guard to a Route</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/f750089d8f039024805b4a8432a45692.js"></script>
+                                </div>
+                            </div>
+                        </div>
 
+                        <!-- Question. 32 -->
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThirtyTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThirtyTwo" aria-expanded="false"
+                                    aria-controls="collapseThirtyTwo">
+                                    32. How do you pass and retrieve Route Parameters?
+                                </button>
+                            </h2>
+                            <div id="collapseThirtyTwo" class="accordion-collapse collapse"
+                                aria-labelledby="headingThirtyTwo" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>In Angular, Route Parameters are used to pass dynamic data (like a user ID or a
+                                        product slug) through the URL. There are two primary ways to handle this: the
+                                        traditional ActivatedRoute service and the modern Signal-based Input approach.
+                                    </p>
+                                    <p class="h5">Types of Route Parameters</p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Type</th>
+                                                    <th scope="col">Syntax</th>
+                                                    <th scope="col">Use Case</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row"><strong>Required Params</strong></th>
+                                                    <td><code>/products/:id</code></td>
+                                                    <td>Essential for identifying a specific resource (e.g., Product
+                                                        ID).</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row"><strong>Optional Params</strong></th>
+                                                    <td><code>/products;category=electronics</code></td>
+                                                    <td>Non-essential metadata, often used for filtering.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row"><strong>Query Params</strong></th>
+                                                    <td><code>/products?sort=desc</code></td>
+                                                    <td>Shared state across routes, like search filters or pagination.
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                    <p class="h5">1. Retrieving Params with Signals (Modern)</p>
+                                    <p>Starting in Angular 16+, you can map route parameters directly to component
+                                        inputs. This is the cleanest method as it removes the need to inject the router
+                                        service into your component.</p>
+                                    <p>Configuration (<code>app.config.ts</code>): You must enable the
+                                        <code>withComponentInputBinding</code> feature in your router providers.
+                                        <code>provideRouter(routes, withComponentInputBinding())</code>
+                                    </p>
+                                    <p class="h5">Component Implementation:</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/23ddc298d1a5bf0840297af25e3b9b14.js"></script>
+                                    <p class="h5">2. Traditional Retrieval (ActivatedRoute)</p>
+                                    <p>If you aren't using input binding, you use the <code>ActivatedRoute</code>
+                                        service. You can take a "Snapshot" (if the user won't navigate from one ID to
+                                        another on the same page) or use an "Observable" (if the ID might change while
+                                        the component is active).</p>
+                                    <p class="h5">Implementation Example:</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/c2335bef34c2cf34fb5728dbe1a95710.js"></script>
+                                    <p class="h5">3. Passing Parameters (Navigation)</p>
+                                    <p>To send a user to a route with parameters, you use the <code>routerLink</code>
+                                        directive or the <code>Router</code> service.
+
+                                    </p>
+                                    <p>in HTML :
+                                        <code>< a [routerLink]="['/product', product.id]">View Details</a ></code>
+                                    </p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/0fae2740795d50ac0682aa9a5ffbe9bc.js"></script>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question. 33 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThirtyThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThirtyThree" aria-expanded="false"
+                                    aria-controls="collapseThirtyThree">
+                                    33. What is Hydration and how does it improve Server-Side Rendering (SSR)?
+                                </button>
+                            </h2>
+                            <div id="collapseThirtyThree" class="accordion-collapse collapse"
+                                aria-labelledby="headingThirtyThree" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>Hydration is the process by which a client-side JavaScript framework (like
+                                        Angular) takes a static HTML page rendered by the server and turns it into a
+                                        fully interactive application by attaching event listeners and establishing the
+                                        reactive state.
+                                        In the past, Angular used Destructive Hydration, where it would blow away the
+                                        server-rendered DOM and re-render everything from scratch on the client. Modern
+                                        Angular (v16+) uses Non-Destructive Hydration, which "picks up where the server
+                                        left off."
+                                    </p>
+                                    <p class="h5">How Hydration Improves SSR </p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Feature</th>
+                                                    <th scope="col">Without Hydration (Destructive)</th>
+                                                    <th scope="col">With Hydration (Non-Destructive)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Visual Stability</th>
+                                                    <td>Users often see a "flicker" as the page re-renders.</td>
+                                                    <td><strong>Zero flickering;</strong> the existing DOM is reused.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Performance</th>
+                                                    <td>High CPU usage on the client to recreate the DOM.</td>
+                                                    <td><strong>Low CPU usage;</strong> Angular just attaches listeners.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">SEO</th>
+                                                    <td>Good (since HTML is present).</td>
+                                                    <td><strong>Excellent;</strong> content is available immediately and
+                                                        stable.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">User Experience</th>
+                                                    <td>Page might look ready but be unresponsive for seconds.</td>
+                                                    <td>Faster <strong>"Time to Interactive" (TTI).</strong></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+
+                                    <p class="h5">Key Benefits</p>
+                                    <ul>
+                                        <li><strong>Improved Web Vitals:</strong> Significant improvements to Largest
+                                            Contentful Paint (LCP) and Cumulative Layout Shift (CLS) because the
+                                            structure doesn't change once it hits the browser.</li>
+                                        <li><strong>DOM Reuse:</strong> Instead of creating new nodes, Angular traverses
+                                            the existing DOM tree and correlates them with the component structure.</li>
+                                        <li><strong>Event Replay:</strong> Angular can capture events (like clicks) that
+                                            happen before the JavaScript has finished loading and "replay" them once the
+                                            app is hydrated.</li>
+                                    </ul>
+                                    <p class="h5">How to Enable It</p>
+                                    <p>In a modern Angular application, hydration is enabled in the
+                                        <code>app.config.ts</code> by providing the hydration client provider.
+                                    </p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/012e1cd3c3b7422a1c70ba86d832a4ee.js"></script>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question. 34 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThirtyFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThirtyFour" aria-expanded="false"
+                                    aria-controls="collapseThirtyFour">
+                                    34. What is Data Binding in Angular?
+                                </button>
+                            </h2>
+                            <div id="collapseThirtyFour" class="accordion-collapse collapse"
+                                aria-labelledby="headingThirtyFour" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>Deferrable Views (introduced in Angular 17) use the <code>@defer</code> control
+                                        flow block to declaratively lazy-load parts of a template. Instead of loading
+                                        every component as soon as a route is accessed,<code> @defer</code> allows
+                                        Angular to delay the loading of heavy components until a specific condition is
+                                        met (e.g., when the element enters the viewport).</p>
+                                    <p class="h5">How it Works: The Four Blocks</p>
+                                    <p>A complete <code>@defer</code> implementation typically consists of four possible
+                                        stages:</p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped align-middle">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Block</th>
+                                                    <th scope="col">Purpose</th>
+                                                    <th scope="col">Required?</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><code>@defer</code></td>
+                                                    <td>The main content that will be lazy-loaded.</td>
+                                                    <td><strong>Yes</strong></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>@placeholder</code></td>
+                                                    <td>Content shown <em>before</em> the defer condition is met (e.g.,
+                                                        an icon).</td>
+                                                    <td>No</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>@loading</code></td>
+                                                    <td>Content shown while the deferred chunk is actively downloading.
+                                                    </td>
+                                                    <td>No</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>@error</code></td>
+                                                    <td>Content shown if the network request fails.</td>
+                                                    <td>No</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                    <p class="h5">Triggers: When to Load</p>
+                                    <p>Optimization is achieved through triggers, which define the exact moment the code
+                                        should be fetched:</p>
+                                    <ul>
+                                        <li><code>on viewport:</code> Loads when the content scrolls into view (most
+                                            common for performance).</li>
+                                        <li><code>on idle:</code> Loads when the browser is finished with primary tasks
+                                            (default behavior).</li>
+                                        <li><code>on interaction:</code> Loads when the user clicks or types in the
+                                            placeholder.</li>
+                                        <li><code>on hover:</code> Loads when the user mouses over the placeholder.</li>
+                                        <li><code>on timer(ms):</code> Loads after a specific delay.</li>
+                                        <li><code>when &lt;condition&gt;:</code> Loads based on a custom logic (e.g., a
+                                            signal boolean).</li>
+                                    </ul>
+                                    <p class="h5">Optimization Benefits</p>
+                                    <ul>
+                                        <li><strong>Reduced Initial Bundle Size :</strong> Heavy third-party libraries
+                                            (like charts or editors) are moved out of the main bundle and into separate
+                                            "chunks."</li>
+                                        <li><strong>Improved Core Web Vitals :</strong> By delaying non-critical
+                                            components, you significantly improve Total Blocking Time (TBT) and Largest
+                                            Contentful Paint (LCP).</li>
+                                        <li><strong>Declarative Logic :</strong> You no longer need complex loadChildren
+                                            routes or manual dynamic component loading logic in your TypeScript class.
+                                        </li>
+                                    </ul>
+                                    <p class="h5">Implementation Example</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/00810b87394a64bef56ac804ba4ccffd.js"></script>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Qusestion. 35 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThirtyFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThirtyFive" aria-expanded="false"
+                                    aria-controls="collapseThirtyFive">
+                                    35. What is the difference between Template-driven Forms and Reactive Forms?
+                                </button>
+                            </h2>
+                            <div id="collapseThirtyFive" class="accordion-collapse collapse"
+                                aria-labelledby="headingThirtyFive" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>In Angular, there are two distinct ways to handle user input through forms. The
+                                        choice between them usually depends on the complexity of the form and your
+                                        preference for declarative (HTML-based) or imperative (TypeScript-based) logic.
+                                    </p>
+                                    <p class="h5">Core Differences</p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped ">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Feature</th>
+                                                    <th scope="col">Template-driven Forms</th>
+                                                    <th scope="col">Reactive Forms</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Logic Location</th>
+                                                    <td>Primarily in the <strong>Template (HTML)</strong>.</td>
+                                                    <td>Primarily in the <strong>Component (TypeScript)</strong>.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Data Flow</th>
+                                                    <td><strong>Asynchronous</strong> (uses <code>ngModel</code>).</td>
+                                                    <td><strong>Synchronous</strong> (direct access to form state).</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Form Model</th>
+                                                    <td>Created implicitly by Angular.</td>
+                                                    <td>Created explicitly by the developer.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Validation</th>
+                                                    <td>Directive-based (attributes like <code>required</code>).</td>
+                                                    <td>Function-based (programmatic validators).</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Testing</th>
+                                                    <td>Difficult (requires end-to-end or DOM tests).</td>
+                                                    <td>Easy (logic can be tested without the DOM).</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Best Use Case</th>
+                                                    <td>Simple forms (Login, Search).</td>
+                                                    <td>Complex, dynamic, or highly scalable forms.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                    <p class="h5">1. Template-driven Forms</p>
+                                    <p>These forms rely on the <code>FormsModule</code>. You use directives like
+                                        <code>ngModel</code> to create a two-way data binding between your HTML input
+                                        and your data model.
+                                    </p>
+                                    <ul>
+
+                                        <li><strong>Pros :</strong> Easy to set up; minimal code in the TypeScript file.
+                                        </li>
+                                        <li><strong>Cons :</strong> Hard to unit test; difficult to manage complex
+                                            validation or dynamic fields.</li>
+                                    </ul>
+                                    <p>Example:</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/ea9549d99db35cfa99050416bdb0bec2.js"></script>
+
+                                    <p class="h5">2. Reactive Forms</p>
+                                    <p>These forms rely on the <code>ReactiveFormsModule</code>. You build the structure
+                                        of the form
+                                        in your TypeScript class using <code>FormControl</code>, <code>FormGroup</code>,
+                                        and <code>FormBuilder</code>.</p>
+                                    <ul>
+
+                                        <li><strong>Pros :</strong>Complete control over the form state; reactive
+                                            (Observables for value changes); highly testable.
+                                        </li>
+                                        <li><strong>Cons :</strong> Requires more boilerplate code.</li>
+                                    </ul>
+                                    <p>Example:</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/27c9b1b3d065ecbc19ba22b8c35a6a5a.js"></script>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question. 36 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThirtySix">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThirtySix" aria-expanded="false"
+                                    aria-controls="collapseThirtySix">
+                                    36. What are Signal Forms (introduced in v21)?
+                                </button>
+                            </h2>
+                            <div id="collapseThirtySix" class="accordion-collapse collapse"
+                                aria-labelledby="headingThirtySix" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>
+                                        Actually, there is a slight clarification needed regarding the versioning. As of
+                                        early 2026, Angular 19 is the current stable release. While there is significant
+                                        research and "RFC" (Request for Comments) activity surrounding Signal-based
+                                        Forms, they have not been officially released as a stable "v21" feature yet.
+
+                                        However, the Angular team is actively working on a new Signal-based Forms API to
+                                        replace the current <code>FormControl</code> / <code>FormGroup</code>
+                                        architecture. Here is what we know
+                                        about the upcoming Signal Forms:
+                                    </p>
+                                    <p>
+                                        Signal Forms are a reimagining of Angular's form system. Instead of relying on
+                                        the <code>valueChanges</code> Observable (which can be heavy and complex), the
+                                        new system
+                                        uses Signals as the underlying primitive for tracking form values, validity, and
+                                        "touched" states.
+                                    </p>
+                                    <p class="h5">How They Differ from Reactive Forms</p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Feature</th>
+                                                    <th scope="col">Reactive Forms (Current)</th>
+                                                    <th scope="col">Signal Forms (Future)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Reactivity</th>
+                                                    <td>Based on RxJS Observables.</td>
+                                                    <td>Based on <strong>Signals</strong>.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Change Detection</th>
+                                                    <td>Often triggers full component check.</td>
+                                                    <td>Supports <strong>Fine-Grained</strong> updates.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Type Safety</th>
+                                                    <td>Improved in v14, but still complex.</td>
+                                                    <td>Built from the ground up for strict typing.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Boilerplate</th>
+                                                    <td>High (FormBuilder, Observables).</td>
+                                                    <td>Low (uses local signals and <code>model()</code>).</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Performance</th>
+                                                    <td>Synchronous but heavy.</td>
+                                                    <td><strong>Highly Optimized</strong> for large forms.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                    <p>Key Concepts of the New Proposal</p>
+                                    <p class="h5">1. Signal-Based Controls</p>
+                                    <p>Instead of a <code>FormControl</code>, you would use a
+                                        <code>signalControl</code>. This control exposes the
+                                        value as a signal, making it natively compatible with <code>computed()</code>
+                                        and <code>@if</code> blocks
+                                        without needing an <code>AsyncPipe</code>.
+                                    </p>
+                                    <p class="h5">2. Integrated Two-Way Binding</p>
+                                    <p>Signal Forms are designed to work seamlessly with Model Inputs
+                                        (<code>model()</code>). This
+                                        allows a form to bind directly to a component's input signal, automatically
+                                        keeping the parent and child in sync without manual event emitters.</p>
+                                    <p class="h5">3. Simplified Validation</p>
+                                    <p>Validation in Signal Forms is expected to be more "declarative." Since the value
+                                        is a signal, validators can be defined as <code>computed</code> signals that
+                                        automatically
+                                        re-evaluate only when the specific signal they depend on changes.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question. 37 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThirtySeven">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThirtySeven" aria-expanded="false"
+                                    aria-controls="collapseThirtySeven">
+                                    37. How do you perform custom Form Validation?
+                                </button>
+                            </h2>
+                            <div id="collapseThirtySeven" class="accordion-collapse collapse"
+                                aria-labelledby="headingThirtySeven" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>
+                                        In Angular, custom validation is performed by creating a function that returns
+                                        either a validation error object (if the input is invalid) or null (if the input
+                                        is valid).
+                                    <p class="h5">Core Structure of a Validator</p>
+                                    <p>A validator is a function that takes an <code>AbstractControl</code> as an
+                                        argument.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/db2a15350510c99d9b09c5b659704960.js"></script>
+                                    <p class="h5">Ways to Implement Custom Validation</p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Method</th>
+                                                    <th scope="col">Best For...</th>
+                                                    <th scope="col">Implementation</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Sync Validator</th>
+                                                    <td>Instant checks (e.g., regex, length).</td>
+                                                    <td>Returns <code>ValidationErrors | null</code>.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Async Validator</th>
+                                                    <td>Server-side checks (e.g., username taken).</td>
+                                                    <td>Returns <code>Observable</code> or <code>Promise</code>.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Cross-Field Validator</th>
+                                                    <td>Comparing two fields (e.g., Password Match).</td>
+                                                    <td>Applied to the <code>FormGroup</code> instead of a
+                                                        <code>FormControl</code>.
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                    <p class="h5">1. Cross-Field Validation (Example: Password Match)</p>
+                                    <p>To compare two fields, you attach the validator to the entire group so it has
+                                        access to both controls.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/601cf79df0296eeec95d5ccc35ca6e2c.js"></script>
+                                    <p class="h5">2. Asynchronous Validation</p>
+                                    <p>Use this for tasks that require an HTTP request. Angular waits for the observable
+                                        to complete before marking the form as valid/invalid.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/a1af36bcbbdd3a5ae108c040a03c225a.js"></script>
+                                    <p class="h5">3. Displaying Errors in the Template</p>
+                                    <p>Once a validator fails, the error object is stored in the control's errors
+                                        property.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/200f0480a7aba411ec8d92b7221eec6a.js"></script>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question. 38 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThirtyEight">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThirtyEight" aria-expanded="false"
+                                    aria-controls="collapseThirtyEight">
+                                    38. What is the HttpClient and how do you handle API calls?
+                                </button>
+                            </h2>
+                            <div id="collapseThirtyEight" class="accordion-collapse collapse"
+                                aria-labelledby="headingThirtyEight" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>The <code>HttpClient</code> is a built-in Angular service that allows your
+                                        application to
+                                        communicate with backend services over the HTTP protocol. It is based on the
+                                        <code>XMLHttpRequest</code> interface but offers a modernized, observable-based
+                                        API,
+                                        simplified error handling, and testability.
+                                    </p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Feature</th>
+                                                    <th scope="col">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Observables</th>
+                                                    <td>All requests return RxJS Observables, allowing for powerful
+                                                        stream manipulation (retry, debounce, etc.).</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Type Safety</th>
+                                                    <td>Supports TypeScript generics to define the shape of the expected
+                                                        response.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Interceptors</th>
+                                                    <td>Allows global modification of requests (e.g., adding Auth
+                                                        tokens) and responses.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Automatic JSON</th>
+                                                    <td>Automatically parses JSON responses into JavaScript objects.
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <p class="h5">1. Basic Setup and Injection</p>
+                                    <p>In modern Angular (v15+), you provide the client in your
+                                        <code>app.config.ts</code> and inject it using the <code>inject()</code>
+                                        function.
+                                    </p>
+                                    <p><strong>Configuration :</strong></p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/01733044ff7df5eb0f3d444d90ee44d9.js"></script>
+                                    <p><strong>Service Implementation :</strong></p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/60dcc2eae6662aeafd05749987294d16.js"></script>
+
+                                    <p class="h5">2. Handling API Calls: Modern vs. Traditional</p>
+                                    <p>There are two main ways to handle the data returned by <code>HttpClient</code>:
+                                    </p>
+                                    <strong>A. Using Signals (Modern)</strong>
+                                    <p>This is the preferred way for modern, high-performance apps. It converts the
+                                        Observable into a Signal immediately.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/89cad25346d72ed56c5ca7c2ca54f11b.js"></script>
+                                    <strong>B. Using the AsyncPipe (Standard)</strong>
+                                    <p>The traditional way, which handles subscription and unsubscription automatically
+                                        in the template.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/7810d2b15244be57cd92c4ca3a16ea56.js"></script>
+                                    <p class="h5">3. Error Handling</p>
+                                    <p>Error handling should typically be managed using the RxJS <code>catchError</code>
+                                        operator to prevent the stream from breaking.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/945326caae7a616241bf9e641b754af3.js"></script>
+                                    <p class="h5">4. Advanced Usage: Interceptors</p>
+                                    <p>Interceptors are used to intercept and modify HTTP requests or responses
+                                        globally. A common use case is adding a Bearer token to every outgoing request.
+                                    </p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/4f3e34891ef3dff9f1436b246b826981.js"></script>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question. 39 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThirtyNine">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThirtyNine" aria-expanded="false"
+                                    aria-controls="collapseThirtyNine">
+                                    39. What are HTTP Interceptors and when should you use them?
+                                </button>
+                            </h2>
+                            <div id="collapseThirtyNine" class="accordion-collapse collapse"
+                                aria-labelledby="headingThirtyNine" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>HTTP Interceptors are functions (or classes) that allow you to "intercept" and
+                                        transform outgoing HTTP requests and incoming HTTP responses globally. They act
+                                        as a middleware layer between your application and the backend server.</p>
+                                    <p class="h5">Core Use Cases</p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Use Case</th>
+                                                    <th scope="col">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Authentication</th>
+                                                    <td>Automatically adding a <code>Bearer</code> token to the
+                                                        <code>Authorization</code> header of every request.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Error Handling</th>
+                                                    <td>Catching global errors (like a 401 Unauthorized) to redirect
+                                                        users to a login page.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Logging</th>
+                                                    <td>Monitoring the time taken for each request or logging the status
+                                                        of all outgoing traffic.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Loading Spinners</th>
+                                                    <td>Incrementing a counter when a request starts and decrementing it
+                                                        when it finishes to show/hide a global loader.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Caching</th>
+                                                    <td>Checking if a request has been made before and returning a
+                                                        cached response instead of hitting the server.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">URL Prefixes</th>
+                                                    <td>Automatically prepending the base API URL (e.g.,
+                                                        <code>https://api.myapp.com</code>) to all requests.
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                    <p class="h5">Implementation (Functional Interceptors)</p>
+                                    <p>In modern Angular (v15+), interceptors are implemented as simple functions using
+                                        the <code>HttpInterceptorFn</code> interface.</p>
+                                    <p><strong>Example: Auth Interceptor
+                                        </strong></p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/05b00a0e83c1a312333ea08110e6d79e.js"></script>
+                                    <p class="h5">How to Register Interceptors</p>
+                                    <p>Interceptors must be registered in the application configuration using the
+                                        <code>withInterceptors</code> function inside <code>provideHttpClient</code>.
+                                    </p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/531e4716628daf524cc9e3b6eeca5b74.js"></script>
+                                    <p class="h5">Key Rules & Behaviors</p>
+                                    <ul>
+                                        <li><strong>Immutability :</strong> You cannot modify the original
+                                            <code>HttpRequest</code> object
+                                            directly. You must use <code>req.clone()</code> to make changes.
+                                        </li>
+                                        <li><strong>Order Matters :</strong> Interceptors execute in the order they are
+                                            listed in the
+                                            <code>withInterceptors</code> array. For requests, they go from the first to
+                                            the last; for responses, they go from the last back to the first.
+                                        </li>
+                                        <li><strong>Chaining :</strong> Each interceptor calls <code>next(req)</code> to
+                                            pass the request
+                                            to the next handler in the chain. If you don't call <code>next()</code>, the
+                                            request stops there.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Question. 40 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFourty">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFourty" aria-expanded="false"
+                                    aria-controls="collapseFourty">
+                                    40. What is the difference between AOT (Ahead-of-Time) and JIT (Just-in-Time)
+                                    compilation?
+                                </button>
+                            </h2>
+                            <div id="collapseFourty" class="accordion-collapse collapse" aria-labelledby="headingFourty"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>Compilation is the process of converting Angular HTML and TypeScript code into
+                                        efficient JavaScript code that the browser can execute. Angular provides two
+                                        ways to do this: JIT and AOT.</p>
+                                    <p class="h5">Core Differences</p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-striped table-hover">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Feature</th>
+                                                    <th scope="col">JIT (Just-in-Time)</th>
+                                                    <th scope="col">AOT (Ahead-of-Time)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">When it happens</th>
+                                                    <td>In the browser at <strong>runtime</strong>.</td>
+                                                    <td>On the server/machine at <strong>build time</strong>.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Bundle Size</th>
+                                                    <td><strong>Larger:</strong> Includes the Angular compiler (~1MB).
+                                                    </td>
+                                                    <td><strong>Smaller:</strong> The compiler is not shipped to the
+                                                        user.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Initial Load</th>
+                                                    <td><strong>Slower:</strong> Browser must compile the app before
+                                                        showing it.</td>
+                                                    <td><strong>Faster:</strong> Browser downloads pre-compiled code and
+                                                        renders immediately.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Error Detection</th>
+                                                    <td>Errors are found when the app runs in the browser.</td>
+                                                    <td>Errors are caught during the build process (development).</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Security</th>
+                                                    <td>More vulnerable to injection attacks.</td>
+                                                    <td><strong>More Secure:</strong> Templates are pre-compiled into JS
+                                                        instructions.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Default Environment</th>
+                                                    <td>Development ( <code>ng serve</code> ).</td>
+                                                    <td>Production ( <code>ng build</code> ).</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                    <p class="h5">The AOT Advantage</p>
+                                    <p>Since Angular 9 (and the Ivy engine), AOT is the default for both development and
+                                        production because it provides a significantly better developer and user
+                                        experience.</p>
+                                    <ol>
+                                        <li><strong>Faster Rendering :</strong> The browser doesn't need to waste CPU
+                                            cycles parsing templates or compiling code.</li>
+                                        <li><strong>Fewer Asynchronous Requests :</strong> The compiler inlines external
+                                            HTML templates and CSS files into the JavaScript, reducing the number of
+                                            HTTP requests.</li>
+                                        <li><strong>Better Security :</strong> Because templates are converted to code
+                                            before they reach the client, there is no "eval-like" dynamic template
+                                            evaluation, which prevents many Cross-Site Scripting (XSS) risks.</li>
+                                    </ol>
+                                    <p class="h5">How the Browser Sees the Code</p>
+                                    <ul>
+                                        <li><strong>JIT Path :</strong> <code>TypeScript</code> →
+                                            <code>JavaScript</code> → <code>Browser</code> → <code>Angular
+                                            Compiler (on-the-fly)</code> → <code>Executable Code</code></li>
+                                        <li><strong>AOT Path :</strong> <code>TypeScript</code> + <code>Templates</code>
+                                            → <code>Angular Compiler (Build
+                                            time)</code> → <code>Optimized JavaScript</code> → <code>Browser</code> →
+                                            <code>Executable Code</code></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        
                     </div>
                 </div>
             </div>
