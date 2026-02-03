@@ -1919,7 +1919,7 @@
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseTwentyNine" aria-expanded="false"
                                     aria-controls="collapseTwentyNine">
-                                    29. What is the difference between Default and OnPush Change Detection?
+                                    29. What is the AsyncPipe and is it still needed with Signals?
                                 </button>
                             </h2>
                             <div id="collapseTwentyNine" class="accordion-collapse collapse"
@@ -2017,7 +2017,7 @@
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseThirty" aria-expanded="false"
                                     aria-controls="collapseThirty">
-                                    30. What is the difference between Default and OnPush Change Detection?
+                                    30. How do you define Lazy-Loaded Routes for standalone components?
                                 </button>
                             </h2>
                             <div id="collapseThirty" class="accordion-collapse collapse" aria-labelledby="headingThirty"
@@ -2351,7 +2351,7 @@
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseThirtyFour" aria-expanded="false"
                                     aria-controls="collapseThirtyFour">
-                                    34. What is Data Binding in Angular?
+                                    34. What are Deferrable Views (@defer) and how do they optimize loading?
                                 </button>
                             </h2>
                             <div id="collapseThirtyFour" class="accordion-collapse collapse"
@@ -2972,18 +2972,1014 @@
                                     <ul>
                                         <li><strong>JIT Path :</strong> <code>TypeScript</code> →
                                             <code>JavaScript</code> → <code>Browser</code> → <code>Angular
-                                            Compiler (on-the-fly)</code> → <code>Executable Code</code></li>
+                                            Compiler (on-the-fly)</code> → <code>Executable Code</code>
+                                        </li>
                                         <li><strong>AOT Path :</strong> <code>TypeScript</code> + <code>Templates</code>
                                             → <code>Angular Compiler (Build
                                             time)</code> → <code>Optimized JavaScript</code> → <code>Browser</code> →
-                                            <code>Executable Code</code></li>
+                                            <code>Executable Code</code>
+                                        </li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
 
+                        <!-- Question. 41 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFourtyOne">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFourtyOne" aria-expanded="false"
+                                    aria-controls="collapseFourtyOne">
+                                    41. What is Tree Shaking and how does Angular handle it?
+                                </button>
+                            </h2>
+                            <div id="collapseFourtyOne" class="accordion-collapse collapse"
+                                aria-labelledby="headingFourtyOne" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>Tree Shaking is a build-time optimization process that "shakes off" unused code
+                                        from your final JavaScript bundles. Just as you would shake a tree to remove
+                                        dead leaves, a bundler (like esbuild or Webpack) analyzes your code’s dependency
+                                        graph and removes any functions, classes, or libraries that are imported but
+                                        never actually executed.</p>
+                                    <p class="h5">How Angular Achieves Tree Shaking</p>
+                                    <p>Angular is designed to be highly tree-shakable, especially since the introduction
+                                        of the Ivy engine. It handles this through several mechanisms:</p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Mechanism</th>
+                                                    <th scope="col">How it Works</th>
+                                                    <th scope="col">Impact</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>Static Analysis</strong></td>
+                                                    <td>
+                                                        The compiler analyzes <code>import</code> and
+                                                        <code>export</code>
+                                                        statements to see which paths are actually traveled.
+                                                    </td>
+                                                    <td>Removes entire unused libraries or modules.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Standalone Components</strong></td>
+                                                    <td>
+                                                        By removing <code>NgModules</code>, Angular can more easily
+                                                        trace
+                                                        exactly which components are used in a template.
+                                                    </td>
+                                                    <td>Granular removal of unused UI pieces.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>ProvidedIn: 'root'</strong></td>
+                                                    <td>
+                                                        Services are only included in the bundle if they are actually
+                                                        injected somewhere in the app.
+                                                    </td>
+                                                    <td>Prevents "service bloat" in large shared folders.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Ivy Instruction Set</strong></td>
+                                                    <td>
+                                                        Ivy converts templates into small, independent functions
+                                                        (instructions).
+                                                        If a feature (like <code>pipes</code>) isn't used, that part of
+                                                        the
+                                                        Angular framework isn't bundled.
+                                                    </td>
+                                                    <td>Significant reduction in framework overhead.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                    <p class="h5">Tree Shaking in Action</p>
+                                    <p>Imagine you have a utility file with two functions, but you only use one:</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/52feddfe08f16b05c4f43462ef6a87cd.js"></script>
+                                    <p>During the build process (<code>ng build</code>), the compiler sees that
+                                        <code>complexAlgorithm</code> is never called. Tree shaking will remove those
+                                        500 lines of code from your production <code>main.js</code> file, keeping the
+                                        download small for the user.
+                                    </p>
+                                    <p class="h6">Best Practices to Ensure Tree Shaking</p>
+                                    <ul>
+                                        <li><strong>Avoid Side Effects :</strong> Code that runs logic just by being
+                                            imported (e.g., modifying a global window object) cannot be tree-shaken
+                                            because the compiler is afraid it might break the app.</li>
+                                        <li><strong>Use Functional APIs :</strong> Modern Angular APIs like
+                                            <code>provideHttpClient()</code> and functional Route Guards are more
+                                            tree-shakable than the old class-based versions.
+                                        </li>
+                                        <li><strong>Prefer ProvidedIn : 'root':</strong> Instead of listing services in
+                                            a module's <code>providers</code> array, use the
+                                            <code>@Injectable({ providedIn: 'root' })</code> decorator. This makes the
+                                            service "lazily" bundled only when needed.
+                                        </li>
+                                        <li><strong>Avoid "Barrel" Files (index.ts) :</strong> Sometimes importing from
+                                            an <code>index.ts</code> can accidentally pull in everything in a folder,
+                                            even if you only need one small function.</li>
+                                    </ul>
+                                    <p class="h5">The Role of the Optimizer</p>
+                                    <p>After the Angular compiler finishes, it hands the code to an optimizer (like
+                                        Terser). The optimizer performs "Dead Code Elimination," which is the final step
+                                        of tree shaking—removing variables that are defined but never read and removing
+                                        <code>if(false)</code> blocks.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
 
-                        
+                        <!-- Question. 42 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFourtyTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFourtyTwo" aria-expanded="false"
+                                    aria-controls="collapseFourtyTwo">
+                                    42. How does the Angular CLI help in managing the project lifecycle?
+                                </button>
+                            </h2>
+                            <div id="collapseFourtyTwo" class="accordion-collapse collapse"
+                                aria-labelledby="headingFourtyTwo" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>
+                                        The Angular CLI (Command Line Interface) is a powerful command-line tool used to
+                                        initialize, develop, scaffold, maintain, and even deploy Angular applications.
+                                        It acts as the "orchestrator" for the entire project lifecycle, automating
+                                        complex tasks that would otherwise require manual configuration of build tools
+                                        like Webpack or esbuild.
+                                    </p>
+                                    <p class="h5">Lifecycle Management Phases</p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-striped table-hover align-middle">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Phase</th>
+                                                    <th scope="col">Key CLI Commands</th>
+                                                    <th scope="col">Primary Benefit</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Initialization</th>
+                                                    <td><code>ng new &lt;name&gt;</code></td>
+                                                    <td>Sets up a production-ready workspace with routing, styles, and
+                                                        testing pre-configured.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Development</th>
+                                                    <td><code>ng serve</code></td>
+                                                    <td>Provides a local development server with <strong>Hot Module
+                                                            Replacement (HMR)</strong> for instant UI updates.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Scaffolding</th>
+                                                    <td><code>ng generate &lt;type&gt;</code></td>
+                                                    <td>Creates components, services, or signals with boilerplate code
+                                                        and associated test files.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Maintenance</th>
+                                                    <td><code>ng update</code></td>
+                                                    <td>Automatically upgrades Angular dependencies and applies
+                                                        <strong>code migrations</strong> to match new APIs.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Quality Control</th>
+                                                    <td><code>ng test</code>, <code>ng lint</code></td>
+                                                    <td>Runs unit tests and checks code style to ensure project health.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Production</th>
+                                                    <td><code>ng build</code></td>
+                                                    <td>Compiles the app using AOT, performs tree-shaking, and optimizes
+                                                        bundles for deployment.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                    <p class="h5">Advanced Capabilities</p>
+                                    <p><strong>1. Schematic-Driven Generation</strong></p>
+                                    <p>The CLI uses Schematics, which are instructions for modifying or creating code.
+                                        When you run <code>ng generate component user-profile</code>, the CLI doesn't
+                                        just create a file; it:</p>
+                                    <ul>
+                                        <li>Creates the <code>.ts</code>, <code>.html</code>, <code>.css</code>, and
+                                            <code>.spec.ts</code> files.
+                                        </li>
+                                        <li>(If using modules) Declares the component in the nearest
+                                            <code>NgModule</code>.
+                                        </li>
+                                        <li>Ensures the code follows the official Angular Style Guide.</li>
+                                    </ul>
+                                    <p><strong>2. Automated Migrations (<code>ng update</code>)</strong></p>
+                                    <p>This is arguably the CLI's most powerful feature. Unlike other frameworks where
+                                        major version upgrades are manual and painful, <code>ng update</code> runs
+                                        scripts that actually rewrite your source code to accommodate breaking changes.
+                                    </p>
+                                    <ul>
+                                        <li>Example: When Angular moved from <code>*ngIf</code> to <code>@if</code>, the
+                                            CLI provided a migration to convert your entire project automatically.</li>
+                                    </ul>
+                                    <p class="h5">Project Optimization Tools</p>
+                                    <ul>
+                                        <li><strong>Bundle Budgets :</strong> You can configure the CLI in
+                                            <code>angular.json</code> to throw an error or warning if your production
+                                            bundle exceeds a certain size (e.g., 500kb).
+                                        </li>
+                                        <li><strong>Multiple Environments :</strong> The CLI manages
+                                            environment-specific configurations (e.g., <code>environment.prod.ts</code>
+                                            vs <code>environment.ts</code>) allowing for seamless transitions between
+                                            dev, staging, and production.</li>
+                                        <li>
+                                            <strong>Workspace Support :</strong> The CLI can manage "Monorepos," where
+                                            multiple applications and shared libraries exist in the same workspace,
+                                            sharing the same <code>node_modules</code>.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question. 43 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFourtyThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFourtyThree" aria-expanded="false"
+                                    aria-controls="collapseFourtyThree">
+                                    43. What is Vite and esbuild, and how do they speed up Angular builds?
+                                </button>
+                            </h2>
+                            <div id="collapseFourtyThree" class="accordion-collapse collapse"
+                                aria-labelledby="headingFourtyThree" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>In modern Angular (starting with v17), the framework shifted its default build
+                                        engine from Webpack to a new system powered by esbuild and Vite. This change was
+                                        designed to solve the "slow build" problem that plagued large-scale Angular
+                                        applications for years.</p>
+                                    <p class="h5">The Core Technologies</p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-striped table-hover align-middle">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Technology</th>
+                                                    <th scope="col">Role in Angular</th>
+                                                    <th scope="col">Primary Speed Advantage</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row"><strong>esbuild</strong></th>
+                                                    <td>The <strong>Bundler &amp; Optimizer</strong>.</td>
+                                                    <td>Written in <strong>Go</strong>; performs parallel processing to
+                                                        compile TS/JS up to 100x faster than Webpack.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row"><strong>Vite</strong></th>
+                                                    <td>The <strong>Development Server</strong>.</td>
+                                                    <td>Uses <strong>Native ESM</strong> (Edge Standard Modules) to
+                                                        serve files without bundling the entire app first.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                    <p class="h5">How They Speed Up Your Workflow</p>
+                                    <p><strong>1. Cold Starts vs. Native ESM</strong></p>
+                                    <p>Traditional builders (Webpack) had to "bundle" every single file in your project
+                                        before the dev server could start. For large apps, this took minutes.</p>
+                                    <p><strong>The Vite Way :</strong> Vite starts the server immediately. It only
+                                        processes and serves the specific files your browser is currently requesting. If
+                                        you aren't looking at the "Admin" page, Vite doesn't bother loading its code.
+                                    </p>
+                                    <p class="h5">2. Parallelism with esbuild</p>
+                                    <p>Webpack is single-threaded (JavaScript-based). esbuild is written in Go and fully
+                                        utilizes multi-core CPUs. It handles parsing, printing, and source map
+                                        generation in parallel.</p>
+                                    <p><strong>Result : </strong>Production builds that used to take 5 minutes now often
+                                        finish in under 45 seconds.</p>
+                                    <p class="h5">3. Faster Rebuilds (HMR)</p>
+                                    <p>When you save a file, Hot Module Replacement (HMR) updates only the changed
+                                        module. Because esbuild is so fast at re-linking dependencies, the browser
+                                        reflects changes almost instantly, maintaining the "flow" of development.</p>
+                                    <p>Comparison: The Old vs. The New</p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Feature</th>
+                                                    <th scope="col">Legacy (Webpack)</th>
+                                                    <th scope="col">Modern (esbuild + Vite)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Language</th>
+                                                    <td>JavaScript</td>
+                                                    <td>Go (esbuild)</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Dev Server Start</th>
+                                                    <td>Slow (Builds everything first)</td>
+                                                    <td><strong>Instant</strong> (Uses browser-native ESM)</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Caching</th>
+                                                    <td>Complex, often requires manual config</td>
+                                                    <td>Automatic and highly efficient</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Tree Shaking</th>
+                                                    <td>Standard</td>
+                                                    <td><strong>Advanced & Faster</strong></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                    <p class="h5">How to Use It</p>
+                                    <p>If you are on Angular 17 or 18+, you are likely already using it! If you are
+                                        upgrading an older project, the Angular CLI helps you transition by changing the
+                                        builder in your <code>angular.json:</code></p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/62f0edd3fc01401c829de64e4dca0fde.js"></script>
+                                    <p class="h5">The "Application" Builder</p>
+                                    <p>The modern <code>application</code> builder is a unified tool that handles:</p>
+                                    <ol>
+                                        <li>Client-side rendering (CSR)</li>
+                                        <li>Server-side rendering (SSR)</li>
+                                        <li>Prerendering (SSG) ...all in a single pass using the speed of esbuild.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question. 44 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFourtyFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFourtyFour" aria-expanded="false"
+                                    aria-controls="collapseFourtyFour">
+                                    44. How do you handle State Management (e.g., Signals, NgRx, or Akita)?
+                                </button>
+                            </h2>
+                            <div id="collapseFourtyFour" class="accordion-collapse collapse"
+                                aria-labelledby="headingFourtyFour" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>In modern Angular, state management has evolved from a "one-size-fits-all"
+                                        approach (like Redux) to a tiered strategy based on the complexity and scope of
+                                        the data.</p>
+                                    <p class="h5">The Three Tiers of State</p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Tier</th>
+                                                    <th scope="col">Scope</th>
+                                                    <th scope="col">Recommended Tool</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Local State</th>
+                                                    <td>UI state within a single component (e.g., a toggle).</td>
+                                                    <td><strong>Signals</strong> ( <code>signal</code> ,
+                                                        <code>computed</code> ).
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Shared State</th>
+                                                    <td>Data shared between a few related components.</td>
+                                                    <td><strong>Signal-based Services</strong> or <strong>Observable
+                                                            Data Services</strong>.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Global State</th>
+                                                    <td>App-wide data (User Auth, Cart, Multi-step forms).</td>
+                                                    <td><strong>NgRx (Store/SignalStore)</strong> or
+                                                        <strong>Akita</strong>.
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                    <p class="h5">1. Signals (The Modern Default)</p>
+                                    <p>For most applications, Signals are now the preferred way to manage state. They
+                                        are lightweight, built into the core, and offer fine-grained reactivity.</p>
+                                    <ul>
+                                        <li><strong>Pros :</strong> Minimal boilerplate, "glitch-free" updates, and no
+                                            need for RxJS knowledge.</li>
+                                        <li><strong>Best for :</strong> Local component state and simple shared
+                                            services.</li>
+                                        <script
+                                            src="https://gist.github.com/arifshaikh-official/f08554840161cf14eea30a1bb92f2f4b.js"></script>
+                                    </ul>
+                                    <p class="h5">2. NgRx (The Enterprise Standard)</p>
+                                    <p>NgRx is based on the Redux pattern (Actions, Reducers, Selectors, Effects). It is
+                                        ideal for massive applications where state changes must be strictly traceable
+                                        and predictable.</p>
+                                    <ul>
+                                        <li><strong>NgRx Store :</strong> The traditional "Global Store" approach.</li>
+                                        <li><strong>NgRx SignalStore :</strong> A newer, functional, and highly
+                                            tree-shakable way to manage state using Signals while keeping the "Store"
+                                            philosophy.</li>
+                                        <li><strong>Pros :</strong> Excellent DevTools (Time-travel debugging), strict
+                                            structure, and handled side-effects (Effects).</li>
+                                    </ul>
+                                    <p class="h5">3. Akita / Elf</p>
+                                    <p>Akita (and its successor, Elf) focuses on a "Store-Service" pattern. It avoids
+                                        the heavy boilerplate of traditional Redux by using simple classes and methods.
+                                    </p>
+                                    <ul>
+                                        <li><strong>Pros :</strong> Very intuitive for developers coming from an
+                                            Object-Oriented background.</li>
+                                        <li><strong>Status :</strong> While still powerful, many Akita users are
+                                            migrating to NgRx SignalStore because it provides a similar
+                                            "functional-but-structured" feel with native Angular support.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question. 45 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFourtyFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFourtyFive" aria-expanded="false"
+                                    aria-controls="collapseFourtyFive">
+                                    45. What is Angular Material and how do you integrate it?
+                                </button>
+                            </h2>
+                            <div id="collapseFourtyFive" class="accordion-collapse collapse"
+                                aria-labelledby="headingFourtyFive" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>Angular Material is the official UI component library for Angular. It implements
+                                        Material Design, a design language developed by Google. It provides a set of
+                                        high-quality, accessible, and high-performance UI components (like buttons, data
+                                        tables, and dialogs) that follow a consistent aesthetic and functional standard.
+                                    </p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Feature</th>
+                                                    <th scope="col">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Accessibility (A11y)</th>
+                                                    <td>Components are built with ARIA labels and keyboard navigation
+                                                        support.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Responsive Design</th>
+                                                    <td>Built-in tools like the <code>BreakpointObserver</code> help
+                                                        create layouts for mobile and desktop.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Theming</th>
+                                                    <td>A powerful Sass-based system that allows you to customize
+                                                        colors, typography, and density.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">CDK (Component Dev Kit)</th>
+                                                    <td>A library of "headless" utilities (drag-and-drop, overlays,
+                                                        virtual scrolling) used to build custom components.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                    <p class="h5">How to Integrate It</p>
+                                    <p>In modern Angular (v15+), integration is streamlined through the Angular CLI.</p>
+                                    <p><strong>1. Installation</strong></p>
+                                    Run the following command in your terminal:
+                                    <p><code>ng add @angular/material</code></p>
+                                    <p>This command performs several automated tasks:</p>
+                                    <ul>
+                                        <li>Installs <code>@angular/material</code>, <code>@angular/cdk</code>, and
+                                            <code>@angular/animations</code>.
+                                        </li>
+                                        <li>Asks you to choose a Prebuilt Theme (e.g., Indigo/Pink or Deep
+                                            Purple/Amber).</li>
+                                        <li>Sets up Global Typography and Browser Animations.</li>
+                                    </ul>
+                                    <p><strong>2. Using Components</strong></p>
+                                    <p>Because modern Angular uses Standalone Components, you must import the specific
+                                        module or component you need directly into your component's imports array.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/ac3f8abbc2bf9f46098232a73a4586e8.js"></script>
+                                    <p class="h5">Component Categories</p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col" style="width: 30%;">Category</th>
+                                                    <th scope="col">Popular Components</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Navigation</th>
+                                                    <td>
+                                                        <span class="badge bg-secondary">Toolbar</span>
+                                                        <span class="badge bg-secondary">Sidenav</span>
+                                                        <span class="badge bg-secondary">Menu</span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Forms</th>
+                                                    <td>
+                                                        <span class="badge bg-secondary">Autocomplete</span>
+                                                        <span class="badge bg-secondary">Checkbox</span>
+                                                        <span class="badge bg-secondary">Datepicker</span>
+                                                        <span class="badge bg-secondary">Select</span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Layout</th>
+                                                    <td>
+                                                        <span class="badge bg-secondary">Card</span>
+                                                        <span class="badge bg-secondary">Expansion Panel</span>
+                                                        <span class="badge bg-secondary">Tabs</span>
+                                                        <span class="badge bg-secondary">Stepper</span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Data Table</th>
+                                                    <td>
+                                                        <span class="badge bg-secondary">MatTable</span>
+                                                        <small class="text-muted ms-2">(supports sorting, filtering, and
+                                                            pagination)</small>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Popups/Modals</th>
+                                                    <td>
+                                                        <span class="badge bg-secondary">Dialog</span>
+                                                        <span class="badge bg-secondary">Snackbar</span>
+                                                        <span class="badge bg-secondary">Tooltip</span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question. 46 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFourtySix">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFourtySix" aria-expanded="false"
+                                    aria-controls="collapseFourtySix">
+                                    46. How do you use RxJS Observables alongside Signals?
+                                </button>
+                            </h2>
+                            <div id="collapseFourtySix" class="accordion-collapse collapse"
+                                aria-labelledby="headingFourtySix" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>In the modern Angular ecosystem, the question isn't whether to use RxJS or
+                                        Signals, but rather how to use them together. RxJS is excellent for asynchronous
+                                        events and complex data streams, while Signals are superior for managing and
+                                        displaying synchronous UI state.</p>
+                                    <p class="h5">The Interop Package</p>
+                                    <p>To facilitate this relationship, Angular provides the
+                                        <code>@angular/core/rxjs-interop</code> package. This allows you to convert
+                                        between the two reactive patterns seamlessly.
+                                    </p>
+                                    <p><strong>1. Converting RxJS to Signals (<code>toSignal</code>)</strong></p>
+                                    This is the most common pattern. You use RxJS to handle an HTTP request or a
+                                    WebSocket, then convert it to a Signal for use in your template.
+                                    <ul>
+                                        <li><strong>Benefit :</strong> No need for <code>async</code> pipe or manual
+                                            subscriptions.</li>
+                                        <li><strong>Behavior :</strong> It automatically subscribes when called and
+                                            unsubscribes when the component is destroyed.</li>
+                                    </ul>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/fba8ae2cb1032f1a8e7ed9b5bbdc16b0.js"></script>
+                                    <p><strong>2. Converting Signals to RxJS (<code>toObservable</code>)</strong></p>
+                                    Sometimes you need to trigger an asynchronous action (like an API call) whenever a
+                                    Signal value changes.
+                                    <ul>
+                                        <li><strong>Benefit :</strong> Allows you to use powerful RxJS operators like
+                                            <code>switchMap</code>, <code>debounceTime</code>, or <code>filter</code> on
+                                            your state.
+                                        </li>
+                                        <li><strong>Use Case :</strong> A search input where the search term is a
+                                            Signal.</li>
+                                    </ul>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/4e84af053253d8766f038124a0358654.js"></script>
+                                    <p class="h5">When to use which?</p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Scenario</th>
+                                                    <th scope="col">Use RxJS</th>
+                                                    <th scope="col">Use Signals</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Data Fetching</th>
+                                                    <td>Yes (HttpClient returns Observables).</td>
+                                                    <td>No (but store the result in a Signal).</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Event Streams</th>
+                                                    <td>Yes (Debouncing, Throttling).</td>
+                                                    <td>No.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">UI State</th>
+                                                    <td>No (too much boilerplate).</td>
+                                                    <td><strong>Yes</strong> (clean and fast).</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Derived Data</th>
+                                                    <td>Possible, but complex.</td>
+                                                    <td><strong>Yes</strong> (via <code>computed</code>).</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Side Effects</th>
+                                                    <td>Yes (via <code>tap</code> or <code>Effect</code>).</td>
+                                                    <td><strong>Yes</strong> (via <code>effect()</code>).</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question. 47 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFourtySeven">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFourtySeven" aria-expanded="false"
+                                    aria-controls="collapseFourtySeven">
+                                    47. What is the difference between toSignal and toObservable?
+                                </button>
+                            </h2>
+                            <div id="collapseFourtySeven" class="accordion-collapse collapse"
+                                aria-labelledby="headingFourtySeven" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>While both are part of the <code>@angular/core/rxjs-interop</code> package, they
+                                        serve opposite purposes in connecting the asynchronous world of RxJS with the
+                                        synchronous world of Signals.</p>
+                                    <p class="h5">Core Differences</p>
+                                    <p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Feature</th>
+                                                    <th scope="col"><code>toSignal(observable$)</code></th>
+                                                    <th scope="col"><code>toObservable(signal)</code></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Direction</th>
+                                                    <td>RxJS &rarr; Signal</td>
+                                                    <td>Signal &rarr; RxJS</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Purpose</th>
+                                                    <td>Consuming a stream (like an API call) in the UI.</td>
+                                                    <td>Using RxJS operators on a changing value.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Subscription</th>
+                                                    <td>Handles subscription/unsubscription automatically.</td>
+                                                    <td>Subscribes internally to track signal changes.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Initial Value</th>
+                                                    <td>Requires an <code>initialValue</code> (or returns
+                                                        <code>undefined</code>).
+                                                    </td>
+                                                    <td>Takes the signal's current value immediately.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Execution</th>
+                                                    <td>Runs as values are pushed from the source.</td>
+                                                    <td>Runs within an <strong>injection context</strong> (usually the
+                                                        constructor).</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </p>
+                                    <p class="h5">When to use toSignal</p>
+                                    <p>Use this when you have an existing Observable (like a service call) and you want
+                                        to display its data in a template without using the <code>AsyncPipe</code>.</p>
+                                    <ul>
+                                        <li>Scenario: Fetching a user profile.</li>
+                                        <li>Why: It simplifies the template. You can call <code>user()</code> as a
+                                            function rather than using <code>user$ | async</code>.</li>
+                                    </ul>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/a4dacbbbe8bdc49d1316cf3537191836.js"></script>
+                                    <p class="h5">When to use <code>toObservable</code></p>
+                                    <p>Use this when a Signal holds a piece of state, and you need to perform an action
+                                        that RxJS is better at—specifically asynchronous side effects like debouncing or
+                                        switching streams.</p>
+                                    <ul>
+                                        <li>Scenario: A search bar where the user types into a Signal.</li>
+                                        <li>Why: Signals don't have a "debounce" feature. By converting the Signal to an
+                                            Observable, you can use <code>.pipe(debounceTime(300))</code>.</li>
+                                    </ul>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/8030b491538cb1b149e8abdd8d30cda0.js"></script>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question. 48 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFourtyEight">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFourtyEight" aria-expanded="false"
+                                    aria-controls="collapseFourtyEight">
+                                    48. How do you conduct Unit Testing using Vitest (the new default)?
+                                </button>
+                            </h2>
+                            <div id="collapseFourtyEight" class="accordion-collapse collapse"
+                                aria-labelledby="headingFourtyEight" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>
+                                        Vitest is a blazing-fast, Vite-native unit testing framework. In modern Angular
+                                        (v18+), it has replaced Karma and Jasmine as the preferred testing tool due to
+                                        its superior speed, compatibility with ESM, and shared configuration with the
+                                        Vite-based development server.
+                                    </p>
+                                    <p class="h5">Why the Shift to Vitest?</p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Feature</th>
+                                                    <th scope="col">Karma + Jasmine (Legacy)</th>
+                                                    <th scope="col">Vitest (Modern)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Execution</th>
+                                                    <td>Runs in a real browser (Slow).</td>
+                                                    <td>Runs in <strong>Node.js</strong> via JSDOM (Fast).</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Watch Mode</th>
+                                                    <td>Re-runs many files on change.</td>
+                                                    <td><strong>Instant</strong> HMR-like updates.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Configuration</th>
+                                                    <td>Complex <code>karma.conf.js</code>.</td>
+                                                    <td>Shared <code>vite.config.ts</code>.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Tooling</th>
+                                                    <td>Requires separate coverage tools.</td>
+                                                    <td>Built-in support for code coverage and UI.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p><strong>Setting Up Vitest in Angular</strong></p>
+                                    <p>When using the modern <code>@angular-devkit/build-angular:application</code>
+                                        builder, you can enable Vitest by installing the runner and updating your
+                                        <code>angular.json</code>.
+                                    </p>
+                                    <p><code>npm install -D vitest @analogjs/vitest-angular</code></p>
+                                    <p><strong>Configuration (angular.json):</strong></p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/367b1e00eddd89f35c14a019fa31f0c4.js"></script>
+                                    <p><strong>Writing a Test in Vitest</strong></p>
+                                    <p>The syntax is very similar to Jasmine/Jest, so the learning curve is minimal. You
+                                        still use <code>describe</code>, <code>it</code>, and <code>expect</code>.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/c0f458a29eadbc55d8531004b35adc66.js"></script>
+                                    <p><strong>Key Testing Utilities</strong></p>
+                                    <ul>
+                                        <li>TestBed: Still used for traditional Angular testing to configure modules and
+                                            inject services.</li>
+                                        <li>Testing Library (Recommended): Focuses on testing how a user interacts with
+                                            the DOM rather than internal component logic.</li>
+                                        <li>Mocks/Spies: Vitest provides the <code>vi</code> object (e.g.,
+                                            <code>vi.fn()</code> or <code>vi.spyOn()</code>) to handle function mocking.
+                                        </li>
+                                    </ul>
+                                    <p><strong>Common Commands</strong></p>
+                                    <ul>
+                                        <li><code>ng test</code>: Runs all tests in the workspace.</li>
+                                        <li><code>npx vitest --ui</code>: Opens a beautiful web-based dashboard to
+                                            visualize test results, execution time, and file dependencies.</li>
+                                        <li><code>npx vitest run --coverage</code>: Generates a report showing which
+                                            lines of code are covered by tests.</li>
+                                    </ul>
+                                    <p><strong>Best Practice: Testing Signals</strong></p>
+                                    <p>Since Signals are synchronous, testing them is easier than testing Observables.
+                                        You don't always need <code>waitFor</code> or <code>async/await</code>.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/8a6c4eb0a1cdbcbb569d466dd5423cf0.js"></script>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question. 49 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFourtyNine">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFourtyNine" aria-expanded="false"
+                                    aria-controls="collapseFourtyNine">
+                                    49. How do you conduct Unit Testing using Vitest (the new default)?
+                                </button>
+                            </h2>
+                            <div id="collapseFourtyNine" class="accordion-collapse collapse"
+                                aria-labelledby="headingFourtyNine" data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p class="h5">Advanced Mocking in Vitest</p>
+                                    <p>In a real-world Angular application, components rarely exist in isolation. You
+                                        need to mock Services and HTTP calls to ensure your unit tests are fast and
+                                        predictable.</p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Mocking Tool</th>
+                                                    <th scope="col">Purpose</th>
+                                                    <th scope="col">Example Usage</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><code>vi.fn()</code></td>
+                                                    <td>Creates a "spy" function.</td>
+                                                    <td>Tracking if a button click called a method.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>vi.mock()</code></td>
+                                                    <td>Replaces an entire module.</td>
+                                                    <td>Mocking a third-party library like <code>lodash</code>.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><code>provideHttpClientTesting</code></td>
+                                                    <td>Mocks the backend.</td>
+                                                    <td>Intercepting <code>HttpClient</code> calls in services.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p class="h5">1. Mocking a Service with vi.spyOn</p>
+                                    <p>When testing a component, you don't want to use the "real" service (especially if
+                                        it makes API calls). Instead, you provide a mock version.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/bbc66ef2c16b400682c7991f14934d94.js"></script>
+                                    <p class="h5">2. Mocking HTTP Requests</p>
+                                    <p>Angular provides a specific utility to mock the <code>HttpClient</code> so you
+                                        don't hit an actual server during tests.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/0a235113b8b28451c3a9aa7aca8dbe0d.js"></script>
+                                    <p class="h5">3. Snapshot Testing</p>
+                                    <p>Vitest supports Snapshots, which are great for ensuring your component's HTML
+                                        structure doesn't change unexpectedly over time.</p>
+                                    <script
+                                        src="https://gist.github.com/arifshaikh-official/a43f512db393c12c1005f0e0fe216f93.js"></script>
+                                    <p class="h5">Key Benefits of Vitest in Angular</p>
+                                    <ul>
+                                        <li><strong>In-Source Testing :</strong> You can actually write small unit tests
+                                            inside your .ts file alongside your code (though most prefer separate
+                                            <code>.spec.ts</code> files).
+                                        </li>
+                                        <li><strong>Workspace Support :</strong> In an Angular Monorepo, Vitest can run
+                                            tests only for the specific library or app that changed, saving massive
+                                            amounts of time in CI/CD pipelines.</li>
+                                        <li><strong>Compatibility :</strong> It works perfectly with Signals and
+                                            Standalone Components, allowing you to test modern Angular features without
+                                            the "Zone.js" overhead.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question. 50 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFifty">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFifty" aria-expanded="false" aria-controls="collapseFifty">
+                                    50. What are Schematics and how do they automate code changes?
+                                </button>
+                            </h2>
+                            <div id="collapseFifty" class="accordion-collapse collapse" aria-labelledby="headingFifty"
+                                data-bs-parent="#angularAccordion">
+                                <div class="accordion-body">
+                                    <p>Schematics are a workflow tool used to transform a software project. They are
+                                        part of the Angular CLI ecosystem and act as a set of instructions for
+                                        generating, modifying, or deleting code. Essentially, they are "generators" that
+                                        ensure consistency and automate repetitive tasks across a workspace.</p>
+                                    <p class="h5">How Schematics Work</p>
+                                    <p>Unlike simple copy-paste templates, Schematics perform a Virtual Tree
+                                        transformation. They don't touch your actual files until the entire process is
+                                        successful, preventing "partial" or "broken" code generation.</p>
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover table-striped">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th scope="col">Component</th>
+                                                    <th scope="col">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Tree</th>
+                                                    <td>A staging area containing the file system (original files +
+                                                        proposed changes).</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Rule</th>
+                                                    <td>A function that takes a Tree and returns a modified Tree (the
+                                                        logic of the change).</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Action</th>
+                                                    <td>Smallest unit of change (Create, Rename, Overwrite, or Delete).
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Collection</th>
+                                                    <td>A set of related schematics (e.g.,
+                                                        <code>@schematics/angular</code>).
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p class="h5">Three Main Use Cases</p>
+                                    <p><strong>1. Generating Boilerplate</strong></p>
+                                    <p>When you run <code>ng generate component my-user</code>, a schematic is executed.
+                                        It calculates where to put the files, creates the four component files, and
+                                        automatically registers the component in the appropriate module or marks it as
+                                        standalone.</p>
+                                    <p><strong>2. Automated Migrations (ng update)</strong></p>
+                                    <p>This is the "killer feature" of Angular. When a new version is released, the
+                                        Angular team provides Migration Schematics. These scripts scan your code for
+                                        deprecated APIs and literally rewrite your code to use the new version’s syntax.
+                                    </p>
+                                    <p>Example: The migration that automatically converted <code>*ngIf</code> to the new
+                                        <code>@if</code> control flow.
+                                    </p>
+                                    <p><strong>3. Library Installation (ng add)</strong></p>
+                                    <p>When you run <code>ng add @angular/material</code>, the schematic modifies your
+                                        <code>package.json</code>, installs dependencies, updates your
+                                        <code>styles.css</code> with a theme, and adds necessary providers to your app
+                                        configuration.
+                                    </p>
+                                    <p class="h5">Benefits of Using Schematics</p>
+                                    <ul>
+                                        <li><strong>Consistency :</strong> Every developer in a team generates code that
+                                            follows the exact
+                                            same architecture and naming conventions.</li>
+                                        <li><strong>Productivity :</strong> Reduces hours of manual "plumbing" and
+                                            search-and-replace
+                                            tasks during upgrades.</li>
+                                        <li><strong>Extensibility :</strong> You can create Custom Schematics for your
+                                            organization. If
+                                            your company has a specific "Dashboard" pattern, you can create a schematic
+                                            so developers can run <code>ng generate my-org:dashboard</code>.</li>
+                                    </ul>
+                                    <p class="h5">The "Dry Run" Feature</p>
+                                    <p>Because Schematics use a "Virtual Tree," you can preview what they will do
+                                        without actually changing any files. This is highly useful for complex
+                                        migrations :
+                                        <code>ng generate component heavy-feature --dry-run</code>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+
                     </div>
                 </div>
             </div>
